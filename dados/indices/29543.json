@@ -3,7 +3,7 @@
   "codigo": "29543",
   "nome": "Taxa legal (art. 406 do CC), % mensal, 6 casas, desde ago/2024",
   "origem": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.29543/dados?formato=json",
-  "obtidoEm": "2026-11-03T17:19:29-03:00",
+  "obtidoEm": "2026-12-01T15:08:28-03:00",
   "valores": [
     {
       "competencia": "2024-08",
@@ -116,6 +116,10 @@
     {
       "competencia": "2026-11",
       "valor": "0.749583"
+    },
+    {
+      "competencia": "2026-12",
+      "valor": "0.747751"
     }
   ]
 }

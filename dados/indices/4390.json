@@ -3,7 +3,7 @@
   "codigo": "4390",
   "nome": "SELIC acumulada no mês, % (mês corrente parcial)",
   "origem": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4390/dados?formato=json",
-  "obtidoEm": "2026-11-27T19:23:09-03:00",
+  "obtidoEm": "2026-12-01T01:16:39-03:00",
   "valores": [
     {
       "competencia": "1986-08",
@@ -1939,7 +1939,7 @@
     },
     {
       "competencia": "2026-11",
-      "valor": "0.92"
+      "valor": "0.97"
     }
   ]
 }

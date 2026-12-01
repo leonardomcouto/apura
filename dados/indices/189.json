@@ -3,7 +3,7 @@
   "codigo": "189",
   "nome": "IGP-M (FGV), variação % mensal",
   "origem": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?formato=json",
-  "obtidoEm": "2026-10-29T16:17:12-03:00",
+  "obtidoEm": "2026-12-01T04:43:53-03:00",
   "valores": [
     {
       "competencia": "1989-06",
@@ -1800,6 +1800,10 @@
     {
       "competencia": "2026-10",
       "valor": "1.47"
+    },
+    {
+      "competencia": "2026-11",
+      "valor": "1.24"
     }
   ]
 }

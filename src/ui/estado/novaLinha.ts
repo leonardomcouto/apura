@@ -55,9 +55,10 @@ export function valorPelaBase(
 function ultimoPagamento(calculo: Calculo): Lancamento | undefined {
   return calculo.lancamentos
     .filter((l) => l.tipo === "amortizacao")
-    .reduce<
-      Lancamento | undefined
-    >((ultimo, l) => (ultimo && ultimo.data > l.data ? ultimo : l), undefined);
+    .reduce<Lancamento | undefined>(
+      (ultimo, l) => (ultimo && ultimo.data > l.data ? ultimo : l),
+      undefined,
+    );
 }
 
 /**

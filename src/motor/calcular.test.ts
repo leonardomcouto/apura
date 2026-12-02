@@ -695,13 +695,11 @@ describe("calcular (fase 3: situação dos lançamentos, base dos alimentos e pr
   });
 
   it("texto decimal inválido no valor informado não derruba o motor: aviso e lançamento fora dos totais", () => {
-    const invalidos = ["1,5", "", "NaN", "Infinity"].map(
-      (texto, i): Lancamento => ({
-        ...prestacao,
-        id: `p-invalido-${i}`,
-        valorInformado: texto,
-      }),
-    );
+    const invalidos = ["1,5", "", "NaN", "Infinity"].map((texto, i): Lancamento => ({
+      ...prestacao,
+      id: `p-invalido-${i}`,
+      valorInformado: texto,
+    }));
     const r = calcular(calculoCom([prestacao, ...invalidos]), tabelaIgpm());
     expect(r.lancamentos.slice(1).every((l) => l.situacao === "ignorado")).toBe(true);
     expect(r.lancamentos[1]).toMatchObject({

@@ -160,7 +160,8 @@ function dormirPadrao(ms: number): Promise<void> {
 
 /** Resultado de um pedido isolado: os valores, ou o motivo da falha e se vale repetir. */
 type ResultadoDoPedido =
-  { ok: true; valores: ValorMensal[] } | { ok: false; motivo: string; repetir: boolean };
+  | { ok: true; valores: ValorMensal[] }
+  | { ok: false; motivo: string; repetir: boolean };
 
 /** Nome do que o fetch lançou ("TypeError", "TimeoutError", "AbortError"); texto cru se não tiver nome. */
 export function nomeDoErro(erro: unknown): string {

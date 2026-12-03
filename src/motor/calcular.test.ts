@@ -1196,4 +1196,99 @@ describe("Datas independentes de juros (fase 8)", () => {
       expect(lc.juros.detalhe[0]?.de).toBe("2024-01-01");
     }
   });
+
+  it("juros podem começar antes da correção monetária (aplica sobre valor original antes, corrigido depois)", () => {
+    const lancamento: Lancamento = {
+      id: "L1",
+      tipo: "prestacao",
+      data: "2024-01-01",
+      valorInformado: "1000.00",
+      origem: "avulso",
+      editado: false,
+      encargos: {
+        termoInicialCorrecao: "2024-06-01",
+        termoFinalCorrecao: "2024-10-31",
+        termoInicialJuros: "2024-01-01",
+        termoFinalJuros: "2024-10-31",
+      },
+    };
+
+    const calculo: Calculo = {
+      formato: "apura/calculo@1",
+      tipo: "alimentos",
+      id: "teste-juros-antes",
+      criadoEm: "2026-10-10T00:00:00.000Z",
+      atualizadoEm: "2026-10-10T00:00:00.000Z",
+      dataElaboracao: "2024-10-31",
+      cabecalho: { defensor: "", orgao: "", processo: "", exequente: "", executado: "" },
+      base: baseUnica({
+        tipo: "valorFixo",
+        valor: "1000.00",
+        dataFixacao: "2024-01-01",
+        indiceReajuste: "nenhum",
+        mesReajuste: 1,
+      }),
+      lotes: {},
+      lancamentos: [lancamento],
+      metodologia: metodologiaPadrao(),
+      acrescimos: { multaPercentual: "0", honorariosPercentual: "0" },
+      observacoes: "",
+    };
+
+    const resultado = calcular(calculo, tabelaRegimeNovo());
+    const lc = resultado.lancamentos[0];
+
+    expect(lc).toBeDefined();
+    if (lc) {
+      expect(lc.juros.detalhe.length).toBeGreaterThan(0);
+      expect(lc.juros.detalhe[0]?.de).toBe("2024-01-01");
+      expect(lc.jurosValor).not.toBe("0.00");
+      expect(lc.corrigido).not.toBe("1000.00");
+    }
+  });
+
+  it("cálculo tipo 'livre' é processado sem base de alimentos", () => {
+    const calculo: Calculo = {
+      formato: "apura/calculo@1",
+      tipo: "livre",
+      id: "teste-livre",
+      criadoEm: "2026-10-10T00:00:00.000Z",
+      atualizadoEm: "2026-10-10T00:00:00.000Z",
+      dataElaboracao: "2024-10-31",
+      cabecalho: { defensor: "", orgao: "", processo: "", exequente: "", executado: "" },
+      base: baseUnica({
+        tipo: "valorFixo",
+        valor: "1000",
+        dataFixacao: "2024-01-01",
+        indiceReajuste: "nenhum",
+        mesReajuste: 1,
+      }),
+      lotes: {},
+      lancamentos: [
+        {
+          id: "L1",
+          tipo: "prestacao",
+          data: "2024-01-01",
+          valorInformado: "1000",
+          origem: "avulso",
+          editado: false,
+        },
+        {
+          id: "L2",
+          tipo: "amortizacao",
+          data: "2024-05-01",
+          valorInformado: "-500",
+          origem: "avulso",
+          editado: false,
+        },
+      ],
+      metodologia: metodologiaPadrao(),
+      acrescimos: { multaPercentual: "0", honorariosPercentual: "10" },
+      observacoes: "",
+    };
+
+    const resultado = calcular(calculo, tabelaRegimeNovo());
+    expect(resultado.tipo).toBe("livre");
+    expect(resultado.lancamentos.length).toBe(2);
+  });
 });

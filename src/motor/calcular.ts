@@ -561,6 +561,7 @@ export function calcular(calculo: Calculo, indices: TabelaIndices): Resultado {
   }
 
   return {
+    tipo: calculo.tipo,
     lancamentos,
     totais,
     indicesUsados,

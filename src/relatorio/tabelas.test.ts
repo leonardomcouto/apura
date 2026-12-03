@@ -177,6 +177,7 @@ describe("tabelas do relatório (§18.3)", () => {
           encargos: {
             termoInicialCorrecao: "2025-01-10",
             termoFinalCorrecao: "2026-06-30",
+            termoInicialJuros: "2024-12-05",
             termoFinalJuros: "2026-06-30",
             metodologia: metodologiaDeTresPeriodos(),
           },
@@ -204,7 +205,7 @@ describe("tabelas do relatório (§18.3)", () => {
       {
         termo: "Encargos próprios",
         itens: [
-          "05/12/2024: correção de 10/01/2025 a 30/06/2026; juros até 30/06/2026; até 31/12/2024, INPC e juros de 2% ao mês; de 01/01/2025 a 30/06/2025, SELIC como índice único de correção e juros; desde 01/07/2025, IPCA e juros pela taxa legal.",
+          "05/12/2024: correção de 10/01/2025 a 30/06/2026; juros de 05/12/2024 a 30/06/2026; até 31/12/2024, INPC e juros de 2% ao mês; de 01/01/2025 a 30/06/2025, SELIC como índice único de correção e juros; desde 01/07/2025, IPCA e juros pela taxa legal.",
         ],
       },
     ]);

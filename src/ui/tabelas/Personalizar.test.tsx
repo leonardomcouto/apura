@@ -253,4 +253,28 @@ describe("Personalizar, o lápis da linha (§9.3)", () => {
     expect(memoria.textContent).toContain("juros de 1% de 05/10/2026 a 11/10/2026");
     expect(screen.getByText(/Até 29\/08\/2024/).textContent).toContain("taxa legal");
   });
+
+  it("lançamento exibe campos de data de correção e data de juros independentes (tarefa 3b.3)", async () => {
+    const user = userEvent.setup();
+    await montarCaso(user);
+    await user.click(screen.getByRole("button", { name: "Personalizar prestação de 05/09/2026" }));
+    const painel = within(screen.getByRole("dialog", { name: "Personalizar prestação" }));
+
+    // Verificar que os campos de data de correção existem
+    expect(painel.getByLabelText("Correção desde")).toBeDefined();
+    expect(painel.getByLabelText("Correção até")).toBeDefined();
+
+    // Verificar que os campos de data de juros existem
+    expect(painel.getByLabelText("Juros desde")).toBeDefined();
+    expect(painel.getByLabelText("Juros até")).toBeDefined();
+
+    // Preencher campos com datas independentes
+    fireEvent.change(painel.getByLabelText("Correção desde"), { target: { value: "2026-08-01" } });
+    fireEvent.change(painel.getByLabelText("Correção até"), { target: { value: "2026-09-05" } });
+    fireEvent.change(painel.getByLabelText("Juros desde"), { target: { value: "2026-07-01" } });
+    fireEvent.change(painel.getByLabelText("Juros até"), { target: { value: "2026-09-05" } });
+
+    await user.click(painel.getByRole("button", { name: "Aplicar" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });

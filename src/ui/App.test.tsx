@@ -263,3 +263,17 @@ describe("sem exemplos dentro dos campos (§21.1)", () => {
     expect(exemplos(painel)).toEqual(["apurado pela base", "usa o rendimento padrão"]);
   });
 });
+
+describe("Fase 8: Novo tipo de cálculo (3b.1–3b.4)", () => {
+  it("tela exibe seletor de tipo de cálculo (tarefa 3b.1)", () => {
+    render(<App ambiente={ambienteDeTeste()} />);
+
+    const seletor = screen.getByRole("combobox", { name: /tipo de cálculo/i });
+    expect(seletor).toBeDefined();
+
+    const opcoes = within(seletor as HTMLElement).getAllByRole("option");
+    expect(opcoes.length).toBe(2);
+    expect(opcoes[0].textContent).toBe("Execução de alimentos");
+    expect(opcoes[1].textContent).toBe("Cálculo livre");
+  });
+});

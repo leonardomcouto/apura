@@ -1147,3 +1147,53 @@ describe("calcular (fase 4: meses ainda não divulgados na data da consulta)", (
     ]);
   });
 });
+
+describe("Datas independentes de juros (fase 8)", () => {
+  it("se termoInicialJuros é nulo, usar termoInicialCorrecao (diferente da data)", () => {
+    const lancamento: Lancamento = {
+      id: "L1",
+      tipo: "prestacao",
+      data: "2024-01-05",
+      valorInformado: "1000",
+      origem: "avulso",
+      editado: false,
+      encargos: {
+        termoInicialCorrecao: "2024-01-01",
+        termoFinalCorrecao: "2024-10-31",
+        termoInicialJuros: undefined,
+        termoFinalJuros: undefined,
+      },
+    };
+
+    const calculo: Calculo = {
+      formato: "apura/calculo@1",
+      tipo: "alimentos",
+      id: "teste-juros-branco",
+      criadoEm: "2026-10-10T00:00:00.000Z",
+      atualizadoEm: "2026-10-10T00:00:00.000Z",
+      dataElaboracao: "2024-10-31",
+      cabecalho: { defensor: "", orgao: "", processo: "", exequente: "", executado: "" },
+      base: baseUnica({
+        tipo: "valorFixo",
+        valor: "1000",
+        dataFixacao: "2024-01-01",
+        indiceReajuste: "nenhum",
+        mesReajuste: 1,
+      }),
+      lotes: {},
+      lancamentos: [lancamento],
+      metodologia: metodologiaPadrao(),
+      acrescimos: { multaPercentual: "0", honorariosPercentual: "0" },
+      observacoes: "",
+    };
+
+    const resultado = calcular(calculo, tabelaRegimeNovo());
+    const lc = resultado.lancamentos[0];
+
+    expect(lc).toBeDefined();
+    if (lc) {
+      expect(lc.juros.detalhe.length).toBeGreaterThan(0);
+      expect(lc.juros.detalhe[0]?.de).toBe("2024-01-01");
+    }
+  });
+});

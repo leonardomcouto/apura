@@ -188,9 +188,11 @@ export interface Lancamento {
   editado: boolean;
 }
 
+export type TipoCalculo = "alimentos" | "livre";
+
 export interface Calculo {
   formato: "apura/calculo@1";
-  tipo: "alimentos";
+  tipo: TipoCalculo;
   id: string;
   criadoEm: string;
   atualizadoEm: string;

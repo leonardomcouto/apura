@@ -267,7 +267,8 @@ function atualizarComRastro(
     "da correção",
     avisos,
   );
-  const termoInicialJuros = lancamento.encargos?.termoInicialJuros ?? lancamento.data;
+  // Se juros em branco, usar data inicial de correção (§8, fase 8)
+  const termoInicialJuros = lancamento.encargos?.termoInicialJuros ?? termoInicialCorrecao;
   const termoFinalJuros = limitarTermoFinal(
     lancamento.encargos?.termoFinalJuros,
     calculo.dataElaboracao,

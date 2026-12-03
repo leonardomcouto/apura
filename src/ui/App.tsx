@@ -102,6 +102,9 @@ function Tela({
     if (preferencias.tema === "sistema") raiz.removeAttribute("data-theme");
     else raiz.setAttribute("data-theme", preferencias.tema === "claro" ? "light" : "dark");
   }, [preferencias.tema]);
+  const [tipoCalculoSelecionado, setTipoCalculoSelecionado] = useState<"alimentos" | "livre">(
+    "alimentos",
+  );
   const calculoNovo = (p: Preferencias) =>
     novoCalculo({
       id: ambiente.novoId(),
@@ -109,6 +112,7 @@ function Tela({
       hoje: ambiente.hoje(),
       cabecalho: { defensor: p.defensor, orgao: p.orgao },
       metodologia: p.metodologia,
+      tipo: tipoCalculoSelecionado,
     });
   // A tabela de índices é congelada quando o app abre (§8.2); "Novo cálculo" congela outra.
   const [estado, despachar] = useReducer(reduzir, undefined, () =>
@@ -298,6 +302,19 @@ function Tela({
       )}
       <main className="principal" hidden={vendoRelatorio}>
         <div className="coluna-esquerda" key={`esquerda-${estado.calculo.id}-${aberturas}`}>
+          <div className="campo">
+            <span className="rotulo-do-campo">
+              <label htmlFor="tipo-calculo">Tipo de cálculo</label>
+            </span>
+            <select
+              id="tipo-calculo"
+              value={tipoCalculoSelecionado}
+              onChange={(e) => setTipoCalculoSelecionado(e.target.value as "alimentos" | "livre")}
+            >
+              <option value="alimentos">Execução de alimentos</option>
+              <option value="livre">Cálculo livre</option>
+            </select>
+          </div>
           <Processo
             cabecalho={estado.calculo.cabecalho}
             aoMudar={mudarCabecalho}

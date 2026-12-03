@@ -10,6 +10,7 @@ import type {
   Metodologia,
   TabelaIndices,
   TextoDecimal,
+  TipoCalculo,
 } from "../../compartilhado/tipos.ts";
 import type { SituacaoIndices } from "../../indices/congelar.ts";
 import { metodologiaDaOpcao, type OpcaoDeMetodologia } from "../../metodologias/padrao.ts";
@@ -93,10 +94,12 @@ export function novoCalculo(p: {
   cabecalho?: Partial<Cabecalho>;
   /** a metodologia padrão escolhida nas preferências (§17.3); sem ela, a da Lei 14.905/2024 */
   metodologia?: OpcaoDeMetodologia;
+  /** tipo de cálculo: "alimentos" (padrão) ou "livre" */
+  tipo?: TipoCalculo;
 }): Calculo {
   return {
     formato: "apura/calculo@1",
-    tipo: "alimentos",
+    tipo: p.tipo ?? "alimentos",
     id: p.id,
     criadoEm: p.agora,
     atualizadoEm: p.agora,

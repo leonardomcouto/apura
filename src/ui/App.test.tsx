@@ -268,12 +268,12 @@ describe("Fase 8: Novo tipo de cálculo (3b.1–3b.4)", () => {
   it("tela exibe seletor de tipo de cálculo (tarefa 3b.1)", () => {
     render(<App ambiente={ambienteDeTeste()} />);
 
-    const seletor = screen.getByRole("combobox", { name: /tipo de cálculo/i });
+    const seletor = screen.getByRole("combobox", { name: /tipo de cálculo/i }) as HTMLSelectElement;
     expect(seletor).toBeDefined();
 
-    const opcoes = within(seletor as HTMLElement).getAllByRole("option");
+    const opcoes = within(seletor).getAllByRole("option");
     expect(opcoes.length).toBe(2);
-    expect(opcoes[0].textContent).toBe("Execução de alimentos");
-    expect(opcoes[1].textContent).toBe("Cálculo livre");
+    expect(opcoes[0]?.textContent).toBe("Execução de alimentos");
+    expect(opcoes[1]?.textContent).toBe("Cálculo livre");
   });
 });

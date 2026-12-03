@@ -321,6 +321,7 @@ export interface IndiceUsado {
 }
 
 export interface Resultado {
+  tipo: TipoCalculo;
   lancamentos: LancamentoCalculado[];
   totais: Totais;
   indicesUsados: IndiceUsado[];
